@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Display';
+        src: local('Amiri'), local('Noto Naskh Arabic'), local('Times New Roman');
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #07080a;
+        font-family: 'Display', 'Noto Naskh Arabic', serif;
+        color: #e8e0d2;
+      }
+      .card {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 40%, #1b1410 0%, #0a0908 55%, #050505 100%);
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.16;
+        background-image: radial-gradient(#ffffff22 1px, transparent 1px);
+        background-size: 3px 3px;
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        box-shadow: inset 0 0 220px 90px #000;
+      }
+      .title {
+        font-size: 118px;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        text-shadow: 0 10px 60px #000, 0 0 40px #ff8a3d22;
+        z-index: 2;
+      }
+      .sub {
+        margin-top: 26px;
+        font-size: 30px;
+        color: #cbbfa9;
+        opacity: 0.8;
+        z-index: 2;
+      }
+      .line {
+        margin-top: 40px;
+        width: 240px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #c98b4b, transparent);
+        z-index: 2;
+      }
+      .tag {
+        position: absolute;
+        bottom: 46px;
+        font-size: 20px;
+        letter-spacing: 0.35em;
+        color: #8c7d69;
+        z-index: 2;
+      }
+      .beat {
+        font-size: 62px;
+        line-height: 1.5;
+        text-align: center;
+        max-width: 900px;
+        z-index: 2;
+        text-shadow: 0 8px 40px #000;
+      }
+      .small {
+        font-size: 26px;
+        color: #a2947f;
+        margin-top: 34px;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="card">
+      <div class="grain"></div>
+      <div class="vignette"></div>
+      <div class="title" id="title">غرفة 404</div>
+      <div class="line"></div>
+      <div class="sub" id="sub">البيت الذي لا يريدك أن تغادر</div>
+      <div class="tag" id="tag">رعب نفسي · عربي · منظور أول</div>
+    </div>
+    <script>
+      // يقرأ النص من الـ hash: #title=..&sub=..&tag=..&beat=..
+      const p = new URLSearchParams(location.hash.slice(1));
+      if (p.get('bg')) {
+        const card = document.getElementById('card');
+        card.style.backgroundImage = `linear-gradient(rgba(5,5,6,0.72), rgba(5,5,6,0.86)), url('${p.get('bg')}')`;
+        card.style.backgroundSize = 'cover';
+        card.style.backgroundPosition = 'center';
+      }
+      const set = (id, key) => {
+        const el = document.getElementById(id);
+        if (p.get(key)) el.textContent = p.get(key);
+      };
+      set('title', 'title');
+      set('sub', 'sub');
+      set('tag', 'tag');
+      if (p.get('beat')) {
+        document.getElementById('title').className = 'beat';
+        document.getElementById('title').textContent = p.get('beat');
+        document.getElementById('sub').textContent = p.get('small') || '';
+        document.getElementById('sub').className = 'small';
+        document.getElementById('tag').textContent = '';
+      }
+    </script>
+  </body>
+</html>
